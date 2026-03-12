@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>米粒消消乐</title>
+    <link rel="stylesheet" href="styles.css?v=1.0">
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+</head>
+<body>
+    <div class="start-screen">
+        <h1>米粒消消乐</h1>
+        <p class="game-description">
+            欢迎来到米粒的奇妙世界！在这里，你需要找到相同的图片配对。
+            考验记忆力的时刻到了，准备好开始这段有趣的旅程了吗？
+        </p>
+        <button class="start-button">开始游戏</button>
+    </div>
+    <div class="game-container hidden">
+        <div class="game-header">
+            <h1>米粒消消乐（第 1 关）</h1>
+        </div>
+        <div class="progress-indicator">
+            已配对: <span class="pairs-found">0</span> / 8
+        </div>
+        <div class="grid"></div>
+    </div>
+    <img src="mili.jpg" style="display: none;" alt="preload">
+    <audio id="match1Sound" src="audio/1.mp3" preload="auto"></audio>
+    <audio id="match2Sound" src="audio/2.mp3" preload="auto"></audio>
+    <audio id="bgMusic" src="audio/all.mp3" loop preload="auto"></audio>
+    <script src="script.js?v=1.0"></script>
+</body>
+</html> 

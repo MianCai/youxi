@@ -1,0 +1,653 @@
+.game-container {
+    max-width: 100%;
+    min-height: 100vh;
+    padding: 10px 20px;
+    margin: 0 auto;
+    text-align: center;
+    background: linear-gradient(135deg, #E3F2FD, #BBDEFB);
+    position: relative;
+    overflow: hidden;
+}
+
+/* 添加背景装饰 */
+.game-container::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><circle cx="50" cy="50" r="3" fill="rgba(255,255,255,0.3)"/></svg>') repeat;
+    background-size: 50px 50px;
+    opacity: 0.5;
+    z-index: 0;
+    animation: patternFloat 20s linear infinite;
+}
+
+/* 游戏标题容器 */
+.game-header {
+    position: relative;
+    z-index: 1;
+    margin-bottom: 20px;
+    padding: 10px 25px;
+    background: rgba(255, 255, 255, 0.9);
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+    display: inline-block;
+    transform: translateY(-20px);
+    animation: headerSlideDown 1s ease-out forwards;
+}
+
+/* 修改游戏标题样式 */
+.game-header h1 {
+    font-size: 1.8em;
+    margin: 0;
+    padding: 5px;
+}
+
+/* 修改游戏区域网格样式 */
+.grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 15px;
+    margin: 20px auto;
+    max-width: 600px;
+    padding: 20px;
+    background: rgba(255, 255, 255, 0.9);
+    border-radius: 20px;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+    position: relative;
+    z-index: 1;
+    animation: gridFadeIn 1s ease-out;
+    margin-top: 10px;
+}
+
+/* 修改卡片样式 */
+.card {
+    aspect-ratio: 1;
+    background: linear-gradient(135deg, #2196F3, #1976D2);
+    border-radius: 12px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: min(10vw, 3em);
+    transition: transform 0.3s;
+    user-select: none;
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+}
+
+.card::before {
+    content: '?';
+    color: rgba(255, 255, 255, 0.5);
+    font-size: 2em;
+    font-family: 'Microsoft YaHei', sans-serif;
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    backface-visibility: hidden;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.3);
+}
+
+.card.flipped {
+    transform: rotateY(180deg);
+}
+
+.card.flipped img {
+    transform: rotateY(0deg);
+    opacity: 1;
+}
+
+.card img {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transform: rotateY(180deg);
+    backface-visibility: hidden;
+    opacity: 0;
+    transition: opacity 0.3s;
+}
+
+/* 添加新的动画 */
+@keyframes headerSlideDown {
+    from {
+        transform: translateY(-100px);
+        opacity: 0;
+    }
+    to {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
+
+@keyframes gridFadeIn {
+    from {
+        transform: scale(0.95);
+        opacity: 0;
+    }
+    to {
+        transform: scale(1);
+        opacity: 1;
+    }
+}
+
+@keyframes patternFloat {
+    from {
+        background-position: 0 0;
+    }
+    to {
+        background-position: 50px 50px;
+    }
+}
+
+/* 添加进度指示器 */
+.progress-indicator {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    background: rgba(255, 255, 255, 0.9);
+    padding: 15px 25px;
+    border-radius: 25px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+    font-family: 'Microsoft YaHei', sans-serif;
+    color: #2196F3;
+    z-index: 2;
+    animation: indicatorSlideIn 1s ease-out;
+}
+
+@keyframes indicatorSlideIn {
+    from {
+        transform: translateX(100px);
+        opacity: 0;
+    }
+    to {
+        transform: translateX(0);
+        opacity: 1;
+    }
+}
+
+/* 响应式调整 */
+@media (max-width: 600px) {
+    .grid {
+        gap: 10px;
+        padding: 15px;
+        margin: 10px;
+    }
+    
+    .game-header {
+        padding: 15px;
+        margin-bottom: 20px;
+    }
+    
+    .progress-indicator {
+        top: 10px;
+        right: 10px;
+        padding: 10px 20px;
+        font-size: 0.9em;
+    }
+}
+
+h1 {
+    font-family: 'Microsoft YaHei', sans-serif;
+    color: #FF6B6B;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
+    font-size: 2.5em;
+    margin-bottom: 30px;
+    background: linear-gradient(45deg, #FF6B6B, #4ECDC4);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    padding: 10px;
+    position: relative;
+}
+
+h1::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 200px;
+    height: 3px;
+    background: linear-gradient(90deg, transparent, #FF6B6B, transparent);
+}
+
+.card.matched {
+    animation: matchAndExplode 1.2s ease-in-out forwards;
+    position: relative;
+    z-index: 100;
+}
+
+/* 修改卡片翻转动画 */
+@keyframes flip {
+    from { 
+        transform: rotateY(0deg);
+    }
+    to { 
+        transform: rotateY(180deg);
+    }
+}
+
+/* 修改匹配动画 */
+@keyframes matchAndExplode {
+    0% {
+        transform: scale(1);
+        opacity: 1;
+    }
+    20% {
+        transform: scale(1.2) rotate(10deg);
+        background: #4ECDC4;
+        opacity: 0.9;
+    }
+    40% {
+        transform: scale(1.3) rotate(-10deg);
+        background: #FF6B6B;
+        opacity: 0.8;
+    }
+    60% {
+        transform: scale(1.2) rotate(5deg);
+        opacity: 0.6;
+    }
+    100% {
+        transform: scale(0);
+        opacity: 0;
+    }
+}
+
+/* 添加光效 */
+@keyframes glowPulse {
+    0% {
+        box-shadow: 0 0 5px rgba(255, 255, 255, 0.5),
+                   0 0 10px rgba(255, 255, 255, 0.5),
+                   0 0 15px #4ECDC4;
+    }
+    50% {
+        box-shadow: 0 0 10px rgba(255, 255, 255, 0.7),
+                   0 0 20px rgba(255, 255, 255, 0.7),
+                   0 0 30px #FF6B6B;
+    }
+    100% {
+        box-shadow: 0 0 5px rgba(255, 255, 255, 0.5),
+                   0 0 10px rgba(255, 255, 255, 0.5),
+                   0 0 15px #4ECDC4;
+    }
+}
+
+/* 添加粒子效果 */
+.particle {
+    position: fixed;
+    width: 8px;
+    height: 8px;
+    background: #fff;
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 1000;
+}
+
+@keyframes particleFly {
+    0% {
+        transform: translate(0, 0) scale(1);
+        opacity: 1;
+    }
+    100% {
+        transform: translate(var(--flyX), var(--flyY)) scale(0);
+        opacity: 0;
+    }
+}
+
+@keyframes flash {
+    0% {
+        opacity: 0;
+    }
+    50% {
+        opacity: 1;
+    }
+    100% {
+        opacity: 0;
+    }
+}
+
+.start-screen {
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    background: linear-gradient(135deg, #4ECDC4, #FF6B6B);
+    position: relative;
+    overflow: hidden;
+}
+
+/* 添加背景动画元素 */
+.start-screen::before {
+    content: '';
+    position: absolute;
+    width: 200%;
+    height: 200%;
+    background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><circle cx="50" cy="50" r="40" fill="none" stroke="rgba(255,255,255,0.1)" stroke-width="5"/></svg>') repeat;
+    animation: bgMove 20s linear infinite;
+    opacity: 0.5;
+}
+
+/* 添加浮动泡泡效果 */
+.bubble {
+    position: absolute;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 50%;
+    pointer-events: none;
+    animation: float 4s ease-in-out infinite;
+}
+
+/* 修改开始页面的标题样式 */
+.start-screen h1 {
+    font-size: 4em;
+    margin-bottom: 40px;
+    position: relative;
+    z-index: 1;
+    text-shadow: 3px 3px 6px rgba(0, 0, 0, 0.2);
+    animation: titleFloat 3s ease-in-out infinite;
+}
+
+/* 添加游戏说明文字 */
+.game-description {
+    color: white;
+    font-size: 1.2em;
+    max-width: 600px;
+    text-align: center;
+    margin-bottom: 40px;
+    line-height: 1.6;
+    position: relative;
+    z-index: 1;
+    text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.2);
+    opacity: 0.9;
+}
+
+/* 添加动画关键帧 */
+@keyframes bgMove {
+    0% {
+        transform: translate(-50%, -50%) rotate(0deg);
+    }
+    100% {
+        transform: translate(-50%, -50%) rotate(360deg);
+    }
+}
+
+@keyframes float {
+    0%, 100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-20px);
+    }
+}
+
+@keyframes titleFloat {
+    0%, 100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-10px);
+    }
+}
+
+/* 添加响应式设计 */
+@media (max-width: 768px) {
+    .start-screen h1 {
+        font-size: 3em;
+    }
+    
+    .game-description {
+        font-size: 1em;
+        padding: 0 20px;
+    }
+}
+
+.start-button {
+    padding: 20px 60px;
+    font-size: 1.8em;
+    background: white;
+    border: none;
+    border-radius: 50px;
+    color: #FF6B6B;
+    cursor: pointer;
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+    font-family: 'Microsoft YaHei', sans-serif;
+    margin-top: 30px;
+    position: relative;
+    overflow: hidden;
+    letter-spacing: 2px;
+}
+
+.start-button::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(
+        120deg,
+        transparent,
+        rgba(255, 255, 255, 0.5),
+        transparent
+    );
+    transition: 0.6s;
+}
+
+.start-button::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 3px;
+    background: linear-gradient(90deg, #4ECDC4, #FF6B6B);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.4s ease;
+}
+
+.start-button:hover {
+    transform: translateY(-5px) scale(1.05);
+    box-shadow: 0 15px 30px rgba(255, 107, 107, 0.3);
+    background: linear-gradient(45deg, #FF6B6B, #4ECDC4);
+    color: white;
+    letter-spacing: 4px;
+}
+
+.start-button:hover::before {
+    left: 100%;
+}
+
+.start-button:hover::after {
+    transform: scaleX(1);
+}
+
+.start-button:active {
+    transform: translateY(2px) scale(0.95);
+    box-shadow: 0 5px 15px rgba(255, 107, 107, 0.2);
+}
+
+/* 添加按钮的呼吸效果 */
+@keyframes buttonPulse {
+    0% {
+        box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+    }
+    50% {
+        box-shadow: 0 15px 30px rgba(255, 107, 107, 0.3);
+    }
+    100% {
+        box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+    }
+}
+
+.start-button {
+    animation: buttonPulse 2s infinite;
+}
+
+.hidden {
+    display: none;
+}
+
+.slide-in {
+    animation: slideIn 1s ease-out forwards;
+}
+
+@keyframes slideIn {
+    0% {
+        transform: translateY(100%);
+        opacity: 0;
+    }
+    100% {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
+
+.level-complete {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%) scale(0);
+    background: rgba(255, 255, 255, 0.95);
+    padding: 40px 60px;
+    border-radius: 20px;
+    text-align: center;
+    box-shadow: 0 0 30px rgba(0, 0, 0, 0.2);
+    z-index: 1000;
+    animation: popIn 0.4s ease-out forwards;
+}
+
+.level-complete h2 {
+    color: #FF6B6B;
+    font-size: 2em;
+    margin-bottom: 20px;
+    font-family: 'Microsoft YaHei', sans-serif;
+}
+
+.level-complete .stars {
+    font-size: 2em;
+    color: gold;
+    text-shadow: 0 0 10px rgba(255, 215, 0, 0.5);
+    margin: 20px 0;
+    animation: starTwinkle 1s infinite alternate;
+}
+
+@keyframes popIn {
+    0% {
+        transform: translate(-50%, -50%) scale(0);
+        opacity: 0;
+    }
+    70% {
+        transform: translate(-50%, -50%) scale(1.1);
+    }
+    100% {
+        transform: translate(-50%, -50%) scale(1);
+        opacity: 1;
+    }
+}
+
+@keyframes starTwinkle {
+    from {
+        opacity: 0.5;
+        transform: scale(0.8);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1.1);
+    }
+}
+
+.confetti {
+    position: fixed;
+    width: 10px;
+    height: 10px;
+    background-color: #f00;
+    animation: confettiFall 3s ease-in infinite;
+    z-index: 999;
+}
+
+@keyframes confettiFall {
+    0% {
+        transform: translateY(-100vh) rotate(0deg);
+        opacity: 1;
+    }
+    100% {
+        transform: translateY(100vh) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+.level-complete .buttons {
+    display: flex;
+    gap: 20px;
+    justify-content: center;
+    margin-top: 30px;
+}
+
+.level-complete button {
+    padding: 12px 25px;
+    font-size: 1.2em;
+    border: none;
+    border-radius: 25px;
+    cursor: pointer;
+    font-family: 'Microsoft YaHei', sans-serif;
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+}
+
+.level-complete button::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(
+        120deg,
+        transparent,
+        rgba(255, 255, 255, 0.3),
+        transparent
+    );
+    transition: 0.5s;
+}
+
+.level-complete button:hover::before {
+    left: 100%;
+}
+
+.level-complete .replay-btn {
+    background: #4ECDC4;
+    color: white;
+    box-shadow: 0 4px 15px rgba(78, 205, 196, 0.3);
+}
+
+.level-complete .replay-btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 6px 20px rgba(78, 205, 196, 0.4);
+}
+
+.level-complete .next-btn {
+    background: #FF6B6B;
+    color: white;
+    box-shadow: 0 4px 15px rgba(255, 107, 107, 0.3);
+}
+
+.level-complete .next-btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 6px 20px rgba(255, 107, 107, 0.4);
+}
+
